@@ -1,0 +1,20 @@
+:root{--bg:#071022;--card:#0c1522;--text:#eef6fb;--muted:#97a6b8;--accent:#6ee7b7;--btn-glow:rgba(110,231,183,0.14);}
+*{box-sizing:border-box;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;}
+body{margin:0;background:linear-gradient(180deg,var(--bg),#07182a 70%);color:var(--text);}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);border-radius:12px;transition:transform .25s ease,box-shadow .25s ease,opacity .25s ease;color:var(--text);}
+.btn,.card:hover{transition:transform .18s ease,box-shadow .18s ease;}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px var(--btn-glow);}
+.btn-outline-light{color:var(--text);border-color:rgba(255,255,255,0.08);}
+.btn-success{background:linear-gradient(90deg,var(--accent),#4fd1c5);border:none;color:#042019;}
+.btn-success:hover{box-shadow:0 10px 30px rgba(110,231,183,0.18);}
+input,select{background:#0b1730!important;color:var(--text)!important;border:1px solid rgba(255,255,255,0.06)!important;border-radius:8px;}
+.muted{color:var(--muted);}
+.timer-badge{font-weight:700;font-size:15px;padding:8px 10px;background:#071425;border-radius:8px;}
+#taskList .task-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;margin-bottom:10px;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,0.012),rgba(255,255,255,0.008));border:1px solid rgba(255,255,255,0.02);transition:transform .12s ease,box-shadow .12s ease;}
+#taskList .task-item:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,0.6);}
+.quiz-option{display:block;padding:12px;border-radius:8px;margin:8px 0;cursor:pointer;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01);transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease;}
+.quiz-option:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.6);}
+.quiz-option.selected{border-color:var(--accent);background:linear-gradient(90deg,rgba(110,231,183,0.06),rgba(110,231,183,0.02));box-shadow:0 10px 30px rgba(110,231,183,0.08);}
+.fade-in{animation:fadeIn .36s ease both;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:576px){h1{font-size:20px}.btn-lg{font-size:14px;padding:10px 14px}}

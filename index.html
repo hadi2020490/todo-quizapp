@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini Suite — Todo & Quiz</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="container py-5">
+    <header class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+      <h1 class="mb-3 mb-md-0">Mini Suite — Todo & Quiz</h1>
+      <nav>
+        <button id="showHome" class="btn btn-outline-light btn-sm me-2">Home</button>
+        <button id="showTodoBtn" class="btn btn-success btn-sm me-2">Todo App</button>
+        <button id="showQuizBtn" class="btn btn-primary btn-sm">Quiz App</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="card p-4 mb-4 fade-in">
+        <h2>Choose an app</h2>
+        <p class="muted">Click a button to open the Todo app or the Quiz application.</p>
+        <div class="d-flex gap-2">
+          <button id="openTodo" class="btn btn-lg btn-outline-success">Todo App</button>
+          <button id="openQuiz" class="btn btn-lg btn-primary">Quiz App</button>
+        </div>
+      </section>
+
+      <section id="todoApp" class="card p-4 mb-4 d-none fade-in">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3>Todo App</h3>
+          <button id="clearAll" class="btn btn-sm btn-danger">Delete All</button>
+        </div>
+        <form id="addTaskForm" class="row g-2 mb-3">
+          <div class="col-sm-9">
+            <input id="taskInput" type="text" class="form-control" placeholder="Add new task..." required />
+          </div>
+          <div class="col-sm-3 d-grid">
+            <button class="btn btn-success" type="submit">Add Task</button>
+          </div>
+        </form>
+        <div id="taskList" class="mb-3"></div>
+      </section>
+
+      <section id="quizApp" class="card p-4 mb-4 d-none fade-in">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3>Quiz Application</h3>
+          <div class="d-flex align-items-center gap-2">
+            <label for="quizDuration" class="mb-0 small text-muted">Duration</label>
+            <select id="quizDuration" class="form-select form-select-sm w-auto">
+              <option value="120">2 min</option>
+              <option value="180" selected>3 min</option>
+              <option value="300">5 min</option>
+            </select>
+            <span id="timer" class="badge bg-dark text-white timer-badge">03:00</span>
+          </div>
+        </div>
+        <div id="quizContent">
+          <div id="questionBox"></div>
+          <div class="mt-3 d-flex justify-content-between">
+            <div>
+              <button id="prevBtn" class="btn btn-outline-secondary btn-sm">Prev</button>
+              <button id="nextBtn" class="btn btn-outline-secondary btn-sm">Next</button>
+            </div>
+            <button id="submitQuiz" class="btn btn-success btn-sm">Submit Quiz</button>
+          </div>
+        </div>
+        <div id="quizResult" class="mt-4 d-none card p-3"></div>
+      </section>
+    </main>
+
+    <footer class="text-muted mt-4 small text-center">Built by hadi</footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/todo.js"></script>
+  <script type="module" src="js/quiz.js"></script>
+  <script>
+    const home=document.getElementById('home'),todoApp=document.getElementById('todoApp'),quizApp=document.getElementById('quizApp');
+    function showSection(n){home.classList.add('d-none');todoApp.classList.add('d-none');quizApp.classList.add('d-none');
+      if(n==='home')home.classList.remove('d-none');if(n==='todo')todoApp.classList.remove('d-none');if(n==='quiz')quizApp.classList.remove('d-none');}
+    document.getElementById('openTodo').onclick=()=>showSection('todo');
+    document.getElementById('openQuiz').onclick=()=>showSection('quiz');
+    document.getElementById('showTodoBtn').onclick=()=>showSection('todo');
+    document.getElementById('showQuizBtn').onclick=()=>showSection('quiz');
+    document.getElementById('showHome').onclick=()=>showSection('home');
+  </script>
+</body>
+</html>
